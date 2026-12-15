@@ -1,4 +1,6 @@
+## Class Diagram
 
+![Project Class Diagram](images/classDiagram.jpg)
 # Multithreaded Task Processor
 
 ## Overview
