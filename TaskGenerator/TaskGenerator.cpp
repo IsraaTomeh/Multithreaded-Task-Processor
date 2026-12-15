@@ -1,13 +1,17 @@
 #include <cstdlib>
 #include <ctime>
 #include "TaskGenerator/TaskGenerator.h"
+namespace {
+constexpr std::array<std::string_view, 10> taskNames{
+    "Compile", "Render", "Download", "Upload", "Backup",
+    "Encrypt", "Analyze", "Index", "Compress", "Sync"};
+
+constexpr int minDurationMs = 100;
+constexpr int maxDurationMs = 500;
+}
 
 TaskGenerator::TaskGenerator()
-             : nextId(1),
-               names{"Compile", "Render", "Download", "Upload", "Backup",
-               "Encrypt", "Analyze", "Index", "Compress", "Sync"},
-               minMs(100),
-               maxMs(500)
+             : nextId(1)
 {
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
 }
@@ -22,10 +26,10 @@ std::vector<Task> TaskGenerator::generate(int taskNumber) {
 }
 
 std::string TaskGenerator::getRandomName() {
-    int index = std::rand() % names.size();
-    return names[index];
+    int index = std::rand() % taskNames.size();
+    return std::string(taskNames.at(index));
 }
 
 int TaskGenerator::getRandomDuration() {
-    return minMs + std::rand() % (maxMs - minMs + 1);
+    return minDurationMs + std::rand() % (maxDurationMs - minDurationMs + 1);
 }

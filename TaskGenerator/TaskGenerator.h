@@ -7,9 +7,6 @@
 class TaskGenerator {
 private:
     int nextId;
-    std::vector<std::string> names;
-    int minMs;
-    int maxMs;
 
     std::string getRandomName();
     int getRandomDuration();
