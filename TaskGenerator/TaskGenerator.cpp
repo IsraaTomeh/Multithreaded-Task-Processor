@@ -10,9 +10,7 @@ constexpr int minDurationMs = 100;
 constexpr int maxDurationMs = 500;
 }
 
-TaskGenerator::TaskGenerator()
-             : nextId(1)
-{
+TaskGenerator::TaskGenerator() : nextId(1) {
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
 }
 
