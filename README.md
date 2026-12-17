@@ -1,14 +1,14 @@
 # Multithreaded Task Processor
 
-## Class Diagram
-
-![Project Class Diagram](images/classDiagram.jpg)
-
 ## Overview
 
 The **Multithreaded Task Processor** is a C++ application that demonstrates multithreading and concurrent task execution.
 
 The application allows users to specify the number of tasks and worker threads. Tasks are distributed among multiple threads and executed concurrently, while their execution details are collected and stored.
+
+## Class Diagram
+
+![Project Class Diagram](images/classDiagram.jpg)
 
 ## Features
 
