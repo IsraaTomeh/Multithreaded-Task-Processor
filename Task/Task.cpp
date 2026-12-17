@@ -20,9 +20,8 @@ void Task::execute() const {
 
     std::ostringstream ss;
     ss << std::this_thread::get_id();
-    std::cout << std::format(
-    "[Thread ID: {}] Task {} ({}) finished after {} ms\n",
-    ss.str(), id, name, duration
+    std::cout << std::format("[Thread ID: {}] Task {} ({}) finished after {} ms\n",
+                             ss.str(), id, name, duration
 );
 }
 

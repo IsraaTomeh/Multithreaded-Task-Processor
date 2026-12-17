@@ -1,9 +1,8 @@
-#include <cstdlib>
-#include <ctime>
 #include <array>
 #include <string_view>
+#include <cstdlib>
+#include <ctime>
 #include "TaskGenerator/TaskGenerator.h"
-
 namespace {
 constexpr std::array<std::string_view, 10> taskNames{
     "Compile", "Render", "Download", "Upload", "Backup",

@@ -1,25 +1,36 @@
 #include <iostream>
+#include <sstream>
+#include <string>
+#include <cstdlib>
 #include "TaskProcessor/TaskProcessor.h"
 
 static int read(const std::string& prompt, int min,
                 const std::string& rangeError) {
+    std::string line;
     int value;
+
     while (true) {
         std::cout << prompt;
-        if (!(std::cin >> value)) {
-            if (std::cin.eof()) {
-                std::exit(1);
-            }
-            std::cin.clear();
-            std::cin.ignore(10000, '\n');
+
+        if (!std::getline(std::cin, line)) {
+            std::exit(1);
+        }
+
+        std::istringstream input(line);
+        char extra;
+        
+        if (!(input >> value) || (input >> extra)) {
             std::cout << "Not a valid integer. Try again.\n";
-        } else if (value < min) {
+        }
+        else if (value < min) {
             std::cout << rangeError << " Try again.\n";
-        } else {
+        }
+        else {
             return value;
         }
     }
 }
+
 
 int main() {
     int taskNumber = read("Number of tasks: ", 0,
